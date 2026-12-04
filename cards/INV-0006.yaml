@@ -1,13 +1,15 @@
 id: INV-0006
 title: Implement core C01 API on the accepted backend scaffold
-status: BACKLOG
+status: READY
 repository: investment-backend
 spec: specs/001-portfolio-allocation/spec.md
+plan: specs/001-portfolio-allocation/backend-plan.md
+tasks: specs/001-portfolio-allocation/backend-tasks.md
+analysis: specs/001-portfolio-allocation/backend-analysis.md
 contract: contracts/portfolio/v1/openapi.json
 depends_on:
   - INV-0005
-blockers:
-  - Produce backend implementation tasks and executable test expectations before READY
+blockers: []
 acceptance:
   - Preserve owner scaffold boundaries with additive reviewed changes
   - Implement portfolio owned instruments holdings and targets with durable persistence
@@ -16,3 +18,9 @@ acceptance:
   - Export and compare the implemented OpenAPI subset
   - Pass API persistence and contract tests and CI on a PR to backend develop
   - Report PR for owner review without agent merge
+test_commands:
+  - uv sync --locked --all-extras --dev
+  - uv run ruff check .
+  - uv run mypy src
+  - uv run python -m compileall -q src
+  - uv run pytest -q

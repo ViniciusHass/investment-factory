@@ -1,5 +1,12 @@
 # Estado das fundações e próximos gates
 
+## Retomada de 2026-12-04
+
+- A janela local de 2026-12-03 (00h–23h59, America/Sao_Paulo) não mostrou sessões, commits ou atualizações de PR nos três repositórios. Fetch, status e log foram conferidos em Factory, backend e frontend. Factory PR #2 permanece aberto; frontend PRs #3/#4 e backend PRs #1/#2 seguem integrados, sem novo PR de produto. Não foi observada execução de CI ontem; a consulta de check-runs do head atual de Factory PR #2 retornou lista vazia.
+- Worktrees antigos da Factory têm alterações locais preservadas. O worktree de retomada de 2026-11-09 continha rascunhos não publicados do plano/tarefas INV-0006; eles foram revisados e incorporados nesta branch de planejamento, sem alterar aquele worktree ou o scaffold backend.
+- INV-0006 agora tem [plano backend](../specs/001-portfolio-allocation/backend-plan.md), [22 tarefas](../specs/001-portfolio-allocation/backend-tasks.md) e [análise cruzada](../specs/001-portfolio-allocation/backend-analysis.md). O caminho real do workflow backend, comandos de teste e banco PostgreSQL 17 descartável foram fixados. O card passou a READY para implementação isolada; nenhum endpoint, migration ou teste de produto foi executado nesta retomada de planejamento.
+- O próximo gate é Luna implementar INV-0006 em branch/worktree de backend `develop`, publicar PR com CI e testes reais, e Sol revisar para encaminhar ao proprietário. Nenhum agente integra o PR backend; nenhuma `main` recebe merge antes do MVP e autorização.
+
 **Verificação:** 2026-11-08. **Responsável:** Sol. **Natureza:** revisão, planejamento e acompanhamento da fundação frontend.
 
 ## Retomada de 2026-11-08
