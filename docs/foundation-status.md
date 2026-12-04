@@ -9,6 +9,7 @@
 - A implementação INV-0006 foi delegada a Luna em worktree isolado na branch backend `feat/inv-0006-c01`, criada de `origin/develop` (`49eb67c`). O status agora é RUNNING; resultados de código e testes ainda não foram recebidos.
 - INV-0004 recebeu o incremento US3 da feature 006, [plano](../specs/006-frontend-foundation/maintenance-plan.md), [oito tarefas](../specs/006-frontend-foundation/maintenance-tasks.md), [pesquisa](../specs/006-frontend-foundation/maintenance-research.md), [guia](../specs/006-frontend-foundation/maintenance-quickstart.md) e [análise](../specs/006-frontend-foundation/maintenance-analysis.md). O card está READY; as contagens de advisories de 2026-11-08 não foram apresentadas como auditoria atual. Nenhuma dependência frontend foi atualizada nesta etapa.
 - Luna iniciou INV-0004 em worktree frontend isolado, branch `chore/inv-0004-test-tooling` a partir de `origin/develop` (`d3b4473`). O status passou a RUNNING; auditorias e testes atualizados ainda não foram recebidos.
+- Resultado INV-0004: [frontend PR #5](https://github.com/ViniciusHass/investment-frontend/pull/5) integrado em `develop` por Sol, merge `bd4c187`, após revisão do diff e CI `foundation` verde. Instalação limpa, lint, typecheck, 28 unitários, 16 Playwright/axe e build passaram localmente. Audit completo final: 7 moderados, 1 alto, zero críticos; audit de produção zero. O card passou a DONE; `main` não mudou.
 
 **Verificação:** 2026-11-08. **Responsável:** Sol. **Natureza:** revisão, planejamento e acompanhamento da fundação frontend.
 
