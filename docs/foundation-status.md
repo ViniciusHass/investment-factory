@@ -6,6 +6,7 @@
 - Worktrees antigos da Factory têm alterações locais preservadas. O worktree de retomada de 2026-11-09 continha rascunhos não publicados do plano/tarefas INV-0006; eles foram revisados e incorporados nesta branch de planejamento, sem alterar aquele worktree ou o scaffold backend.
 - INV-0006 agora tem [plano backend](../specs/001-portfolio-allocation/backend-plan.md), [22 tarefas](../specs/001-portfolio-allocation/backend-tasks.md) e [análise cruzada](../specs/001-portfolio-allocation/backend-analysis.md). O caminho real do workflow backend, comandos de teste e banco PostgreSQL 17 descartável foram fixados. O card passou a READY para implementação isolada; nenhum endpoint, migration ou teste de produto foi executado nesta retomada de planejamento.
 - O próximo gate é Luna implementar INV-0006 em branch/worktree de backend `develop`, publicar PR com CI e testes reais, e Sol revisar para encaminhar ao proprietário. Nenhum agente integra o PR backend; nenhuma `main` recebe merge antes do MVP e autorização.
+- A implementação INV-0006 foi delegada a Luna em worktree isolado na branch backend `feat/inv-0006-c01`, criada de `origin/develop` (`49eb67c`). O status agora é RUNNING; resultados de código e testes ainda não foram recebidos.
 
 **Verificação:** 2026-11-08. **Responsável:** Sol. **Natureza:** revisão, planejamento e acompanhamento da fundação frontend.
 

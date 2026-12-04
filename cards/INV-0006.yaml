@@ -1,6 +1,6 @@
 id: INV-0006
 title: Implement core C01 API on the accepted backend scaffold
-status: READY
+status: RUNNING
 repository: investment-backend
 spec: specs/001-portfolio-allocation/spec.md
 plan: specs/001-portfolio-allocation/backend-plan.md
@@ -10,6 +10,8 @@ contract: contracts/portfolio/v1/openapi.json
 depends_on:
   - INV-0005
 blockers: []
+implementation_branch: feat/inv-0006-c01
+started_on: 2026-12-04
 acceptance:
   - Preserve owner scaffold boundaries with additive reviewed changes
   - Implement portfolio owned instruments holdings and targets with durable persistence
