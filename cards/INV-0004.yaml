@@ -1,6 +1,6 @@
 id: INV-0004
 title: Maintain frontend test dependencies after inherited audit findings
-status: READY
+status: RUNNING
 repository: investment-frontend
 spec: specs/006-frontend-foundation/spec.md
 plan: specs/006-frontend-foundation/maintenance-plan.md
@@ -9,6 +9,8 @@ analysis: specs/006-frontend-foundation/maintenance-analysis.md
 depends_on:
   - INV-0003
 blockers: []
+implementation_branch: chore/inv-0004-test-tooling
+started_on: 2026-12-04
 acceptance:
   - Remove identified critical test-tool advisories with compatible locked dependencies
   - Preserve F02 behavior and documented development commands

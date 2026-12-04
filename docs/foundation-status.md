@@ -8,6 +8,7 @@
 - O próximo gate é Luna implementar INV-0006 em branch/worktree de backend `develop`, publicar PR com CI e testes reais, e Sol revisar para encaminhar ao proprietário. Nenhum agente integra o PR backend; nenhuma `main` recebe merge antes do MVP e autorização.
 - A implementação INV-0006 foi delegada a Luna em worktree isolado na branch backend `feat/inv-0006-c01`, criada de `origin/develop` (`49eb67c`). O status agora é RUNNING; resultados de código e testes ainda não foram recebidos.
 - INV-0004 recebeu o incremento US3 da feature 006, [plano](../specs/006-frontend-foundation/maintenance-plan.md), [oito tarefas](../specs/006-frontend-foundation/maintenance-tasks.md), [pesquisa](../specs/006-frontend-foundation/maintenance-research.md), [guia](../specs/006-frontend-foundation/maintenance-quickstart.md) e [análise](../specs/006-frontend-foundation/maintenance-analysis.md). O card está READY; as contagens de advisories de 2026-11-08 não foram apresentadas como auditoria atual. Nenhuma dependência frontend foi atualizada nesta etapa.
+- Luna iniciou INV-0004 em worktree frontend isolado, branch `chore/inv-0004-test-tooling` a partir de `origin/develop` (`d3b4473`). O status passou a RUNNING; auditorias e testes atualizados ainda não foram recebidos.
 
 **Verificação:** 2026-11-08. **Responsável:** Sol. **Natureza:** revisão, planejamento e acompanhamento da fundação frontend.
 
