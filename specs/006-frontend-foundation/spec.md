@@ -4,9 +4,9 @@
 
 **Created**: 2026-11-04
 
-**Status**: Draft; roadmap approved, feature card pending owner acceptance
+**Status**: Accepted for INV-0002 by the owner on 2026-11-06
 
-**Input**: The owner approved the long-term frontend roadmap and requested implementation only through reviewed cards, isolated branches, automated checks, and human-controlled merges.
+**Input**: The owner approved the long-term frontend roadmap and accepted INV-0002 on 2026-11-06. Implementation uses an isolated branch, automated checks, Sol review, and the agreed merge authority.
 
 ## User Scenarios & Testing
 
@@ -68,3 +68,25 @@ As a developer, I can run documented quality checks before opening a PR, so revi
 - The approved frontend stack and exact commands are specified by the roadmap, ADR 0001, and card INV-0002; this specification defines their observable outcomes.
 - API contracts, holdings entry, allocation editing, scoring, and contribution simulation belong to later cards.
 - No backend service is required to validate this foundation.
+
+## Maintenance increment — INV-0004 (2026-12-04)
+
+### User Story 3 - Keep the test foundation maintainable (Priority: P2)
+
+As a developer, I can install the locked frontend dependencies and run the existing F02 checks without known critical test-tool advisories, so future feature PRs retain a trustworthy gate.
+
+**Independent Test:** On a clean frontend `develop` worktree, capture the full and production-only audit before and after the smallest compatible dependency update; run `npm ci`, lint, typecheck, unit tests, Playwright/axe and build, locally and in CI.
+
+**Acceptance Scenarios:**
+
+1. Given the inherited Tinypool/Vitest critical advisories, when the locked test-tool update is installed, then those advisory IDs are absent from the resolved dependency tree and the full audit reports no critical finding in that chain.
+2. Given the F02 shell, when all existing checks run after the update, then translations, language preference, responsive layout and accessibility tests retain their behavior.
+3. Given any remaining advisory, when the PR is reviewed, then the report identifies dependency, severity, development or production reach, and next action; production-only audit is reported separately.
+
+- **FR-007:** The locked test-tool dependency graph MUST remove the critical Tinypool/Vitest advisories recorded in INV-0004 without `npm audit fix --force` or an incompatible override.
+- **FR-008:** The maintenance change MUST preserve the existing F02 behavior and documented npm commands, with the same checks passing in the frontend PR pipeline.
+- **FR-009:** The PR MUST report full and production-only audits after installation, including a reason and follow-up for any remaining advisory.
+- **SC-005:** A fresh `npm ci` followed by lint, typecheck, unit, Playwright/axe and build checks passes on the maintenance PR in local verification and required CI.
+- **SC-006:** The critical advisory IDs named in INV-0004 do not appear in the final resolved audit tree; the audit report states the exact counts and reach at the time of verification.
+
+This increment changes development tooling only. It does not add portfolio behavior, financial data, a provider adapter or a release tag.
