@@ -21,10 +21,16 @@ A [documentação oficial](https://learn.chatgpt.com/docs/automations?surface=ap
 Uma nova sessão não deve depender de decisões guardadas somente no chat. Antes de agir:
 
 1. Ler as instruções do repositório, [handoff](../SOL_HANDOFF.md), constituição, arquitetura, roadmap e spec/card vigente.
-2. Fazer fetch/status/log nos três repositórios; inspecionar PRs e worktrees para identificar estado publicado e trabalho não commitado de outras sessões.
-3. Enquanto Factory PR #2 estiver aberto, consultar o planejamento atual de `origin/docs/frontend-foundation-plan`; `main` continua aguardando MVP/autorização e pode conter um snapshot antigo. Não sobrescrever o trabalho local para alinhar branches.
-4. Ler [estado das fundações](foundation-status.md), os cards e seus commits/testes. Consultar sessões anteriores explicitamente quando disponível e necessário para resolver uma lacuna; registrar no repositório a decisão recuperada.
-5. Ao encerrar, publicar decisões, estado, testes realmente executados, PR/commit, bloqueios e próximo passo. Trabalho feito apenas em um chat ou worktree não publicado não é considerado automaticamente disponível a outra execução.
+2. Identificar diretório, branch, refs locais e estado dos submódulos com `git status --short --branch`, `git branch -r` e `git submodule status`. Consultar `git log --all` para o dia anterior sem pressupor rede.
+3. Enquanto Factory PR #2 estiver aberto, consultar o planejamento atual de `origin/docs/frontend-foundation-plan`; `main` continua aguardando MVP/autorização e pode conter um snapshot antigo. Se este arquivo não existir no checkout atual, ler `git show origin/docs/frontend-foundation-plan:docs/automation-continuity.md`. Não fazer busca recursiva em diretórios pais nem interpretar a ausência no worktree de `main` como exclusão do projeto.
+4. Se o ref necessário não existir localmente, tentar no máximo um fetch direcionado à branch necessária. Se a rede falhar, usar refs locais com data/frescor explícitos ou relatar o bloqueio; não repetir `git fetch --all --prune` nem iniciar ciclos de tentativas.
+5. Verificar se backend/frontend foram inicializados no worktree antes de executar Git neles. Inspecionar PRs e outros worktrees apenas quando os caminhos ou ferramentas estiverem disponíveis, sem alterar trabalho alheio.
+6. Ler [estado das fundações](foundation-status.md), os cards e seus commits/testes. Consultar sessões anteriores explicitamente quando disponível e necessário para resolver uma lacuna; registrar no repositório a decisão recuperada.
+7. Ao encerrar, publicar decisões, estado, testes realmente executados, PR/commit, bloqueios e próximo passo. Trabalho feito apenas em um chat ou worktree não publicado não é considerado automaticamente disponível a outra execução.
+
+## Diagnóstico de 2026-12-06
+
+A execução agendada iniciou um novo worktree a partir do commit `ee03a60` de Factory `main`. Esse commit não contém este arquivo; o ref local `origin/docs/frontend-foundation-plan` contém. A leitura com `git show origin/docs/frontend-foundation-plan:docs/automation-continuity.md` funcionou no próprio worktree agendado sem acesso à rede. O histórico da sessão mostrou buscas repetidas e tentativas de `git fetch --all --prune`, mas não disponibilizou a causa detalhada de cada falha de ferramenta; não atribuir essas falhas à rede sem evidência adicional. O prompt da automação foi alterado para usar o ref local e limitar tentativas de fetch.
 
 As decisões atuais de quantidade estão no [ADR0006](decisions/0006-product-quantity-rules.md): ações inteiras e produtos fracionáveis conforme regras verificadas. O [plano do banco](database-design.md) e o contrato C01 acompanham essas decisões. Não repetir ao proprietário perguntas já respondidas nos registros atuais.
 
